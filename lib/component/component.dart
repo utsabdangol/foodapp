@@ -9,11 +9,9 @@ class FoodInput extends StatefulWidget {
 
 class _FoodInputState extends State<FoodInput> {
   final TextEditingController _textEditingController = TextEditingController();
-  final FocusNode _focusNode = FocusNode();
   @override
   void dispose() {
     _textEditingController.dispose();
-    _focusNode.dispose();
     super.dispose();
   }
 
@@ -25,8 +23,6 @@ class _FoodInputState extends State<FoodInput> {
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
-              focusNode: _focusNode,
-              autofocus: true,
               decoration: InputDecoration(
                 hintText: 'search',
                 suffixIcon: const Icon(Icons.search),

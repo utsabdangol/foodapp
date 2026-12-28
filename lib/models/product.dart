@@ -15,20 +15,20 @@ class Product {
 final List<Product> productsList = [
   Product(
     name: 'Chicken',
-    price: 200,
+    price: 600,
     img: 'assets/images/img1.png',
     discount: 20,
   ),
   Product(name: 'rice', price: 200, img: 'assets/images/img2.png'),
   Product(
     name: 'pasta',
-    price: 200,
+    price: 500,
     img: 'assets/images/img3.png',
     discount: 20,
   ),
   Product(
     name: 'curry',
-    price: 200,
+    price: 300,
     img: 'assets/images/img4.png',
     discount: 20,
   ),

@@ -13,7 +13,8 @@ class _CategoriesPageState extends State<CategoriesPage> {
   bool showCategory = false;
   Categories? currentCategory = null;
   final TextEditingController searchController = TextEditingController();
-  String searchQuery = '';
+  String categoryQuery = '';
+  String productQuery = '';
 
   @override
   void dispose() {
@@ -24,30 +25,41 @@ class _CategoriesPageState extends State<CategoriesPage> {
   void selectCategory(Categories? category) {
     setState(() {
       currentCategory = category;
-      searchController.clear();
-      searchQuery = '';
+      productQuery = '';
+      searchController.text = category == null ? categoryQuery : '';
+    });
+  }
+
+  void updateSearch(String value) {
+    setState(() {
+      if (currentCategory == null) {
+        categoryQuery = value.trim().toLowerCase();
+      } else {
+        productQuery = value.trim().toLowerCase();
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final menuOpen = currentCategory != null;
+
     final filteredCategories = categoriesList.where((c) {
-      return menuOpen || c.name.toLowerCase().contains(searchQuery);
+      return c.name.toLowerCase().contains(categoryQuery);
     }).toList();
+
     final filteredProducts =
         currentCategory?.categoryProduct.where((p) {
-          return p.name.toLowerCase().contains(searchQuery);
+          return p.name.toLowerCase().contains(productQuery);
         }).toList() ??
         [];
-    if (searchQuery.isNotEmpty) {
+
+    if (categoryQuery.isNotEmpty) {
       filteredCategories.sort((a, b) {
-        final aStartsWith = a.name.toLowerCase().startsWith(searchQuery);
-        final bStartsWith = b.name.toLowerCase().startsWith(searchQuery);
-
-        if (aStartsWith && !bStartsWith) return -1;
-        if (!aStartsWith && bStartsWith) return 1;
-
+        final aStarts = a.name.toLowerCase().startsWith(categoryQuery);
+        final bStarts = b.name.toLowerCase().startsWith(categoryQuery);
+        if (aStarts && !bStarts) return -1;
+        if (!aStarts && bStarts) return 1;
         return 0;
       });
     }
@@ -72,23 +84,19 @@ class _CategoriesPageState extends State<CategoriesPage> {
             child: TextField(
               controller: searchController,
               onChanged: (value) {
-                setState(() {
-                  searchQuery = value.toLowerCase();
-                });
+                updateSearch(value);
               },
               decoration: InputDecoration(
                 hintText: menuOpen
-                    ? 'Search ${currentCategory!.name}'
-                    : 'Search categries..',
+                    ? 'Search ${currentCategory!.name} items'
+                    : 'Search categories..',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: searchQuery.isNotEmpty
+                suffixIcon: searchController.text.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.close),
                         onPressed: () {
                           searchController.clear();
-                          setState(() {
-                            searchQuery = '';
-                          });
+                          updateSearch('');
                         },
                       )
                     : null,
@@ -106,6 +114,9 @@ class _CategoriesPageState extends State<CategoriesPage> {
                 children: [
                   // Original list
                   ListView.separated(
+                    physics: menuOpen
+                        ? const NeverScrollableScrollPhysics()
+                        : const ClampingScrollPhysics(),
                     scrollDirection: Axis.vertical,
                     shrinkWrap: true,
                     itemCount: filteredCategories.length,

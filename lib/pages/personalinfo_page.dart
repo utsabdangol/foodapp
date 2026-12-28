@@ -14,6 +14,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
   @override
   void dispose() {
     _email.dispose;
+    _password.dispose;
     super.dispose();
   }
 
@@ -56,7 +57,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            spacing: 15,
             children: [
               TextFormField(
                 decoration: const InputDecoration(
@@ -90,10 +91,11 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                 ),
                 validator: _validatePassword,
               ),
+              Spacer(),
               ElevatedButton(
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    _submit();
+                    _submit;
                   }
                 },
                 child: const Text('Save Details'),

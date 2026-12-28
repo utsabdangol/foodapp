@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:foodapp/component/component.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:foodapp/models/product.dart';
 import 'package:foodapp/models/categories.dart';
 
+import 'search_page.dart';
 import 'categories_page.dart';
 import 'deals_page.dart';
 
@@ -23,11 +23,7 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           spacing: 5.0,
           children: [
-            FoodInput(
-              onSubmitGuess: (guess) {
-                setState(() {});
-              },
-            ),
+            FoodInput(),
             FoodCarouselSlider(),
             CategoriesSection(
               title: 'Categories',
@@ -335,6 +331,27 @@ class ProductItem extends StatelessWidget {
             if (product.discount > 0) Text('${product.discount}% OFF'),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class FoodInput extends StatelessWidget {
+  const FoodInput({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      readOnly: true,
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const SearchPage()),
+        );
+      },
+      decoration: InputDecoration(
+        hintText: 'Search food...',
+        prefixIcon: const Icon(Icons.search),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
       ),
     );
   }
