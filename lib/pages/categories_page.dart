@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:foodapp/models/categories.dart';
+import 'package:foodapp/widgets/product_card.dart';
 
 class CategoriesPage extends StatefulWidget {
   final bool fromviewall;
@@ -195,36 +196,11 @@ class _CategoriesPageState extends State<CategoriesPage> {
                                   final product = filteredProducts[index];
                                   return Padding(
                                     padding: const EdgeInsets.all(8.0),
-                                    child: InkWell(
-                                      onTap: () {
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          const SnackBar(
-                                            content: Text("Category selected!"),
-                                          ),
-                                        );
-                                      },
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        spacing: 10,
-                                        children: [
-                                          ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                              20,
-                                            ),
-                                            child: Image.asset(
-                                              product.img,
-                                              // width: 50,
-                                              height: 250,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                          Text(product.name),
-                                          Text('${product.price}'),
-                                        ],
-                                      ),
+                                    // replaced
+                                    child: ProductCard(
+                                      product: product,
+                                      style: ProductCardStyle.large,
+                                      showAddButton: true,
                                     ),
                                   );
                                 },

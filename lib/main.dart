@@ -1,4 +1,8 @@
+import 'package:foodapp/provider/cart_provider.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import 'provider/cart_provider.dart';
 
 import 'package:foodapp/pages/home_page.dart';
 import 'package:foodapp/pages/categories_page.dart';
@@ -6,7 +10,12 @@ import 'package:foodapp/pages/Notifications_page.dart';
 import 'package:foodapp/pages/profile_page.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => CartProvider(),
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatefulWidget {

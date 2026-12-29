@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:foodapp/models/product.dart';
 import 'package:foodapp/models/categories.dart';
+import 'package:foodapp/widgets/product_card.dart';
 
 import 'search_page.dart';
 import 'categories_page.dart';
@@ -171,17 +172,10 @@ class DealsSection extends StatelessWidget {
             itemCount: productsList.length,
             itemBuilder: (context, index) => Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Column(
-                children: [
-                  Image.asset(
-                    productsList[index].img,
-                    width: 100,
-                    height: 100,
-                    fit: BoxFit.cover,
-                  ),
-                  Text(productsList[index].name),
-                  Text('Rs. ${productsList[index].price}'),
-                ],
+              // replaced
+              child: SizedBox(
+                width: 120,
+                child: ProductCard(product: productsList[index]),
               ),
             ),
           ),
@@ -288,50 +282,11 @@ class RecommendationSection extends StatelessWidget {
             childAspectRatio: 1,
           ),
           itemBuilder: (context, index) {
-            return ProductItem(product: productsList[index]);
+            // replaced
+            return ProductCard(product: productsList[index]);
           },
         ),
       ],
-    );
-  }
-}
-
-class ProductItem extends StatelessWidget {
-  final Product product;
-  final double? width;
-  final double? height;
-
-  const ProductItem({
-    super.key,
-    required this.product,
-    this.width,
-    this.height,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        print('${product.name} clicked');
-      },
-      child: SizedBox(
-        width: width,
-        height: height,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: SizedBox(
-                width: double.infinity,
-                child: Image.asset(product.img, fit: BoxFit.cover),
-              ),
-            ),
-            Text(product.name),
-            Text('Rs. ${product.price}'),
-            if (product.discount > 0) Text('${product.discount}% OFF'),
-          ],
-        ),
-      ),
     );
   }
 }

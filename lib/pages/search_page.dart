@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:foodapp/models/product.dart';
+import 'package:foodapp/widgets/product_card.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -146,22 +147,10 @@ class _SearchPageState extends State<SearchPage> {
 
                         return Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: InkWell(
-                            onTap: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Product selected!'),
-                                ),
-                              );
-                            },
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 10,
-                              children: [
-                                Text(product.name),
-                                Text('${product.price}'),
-                              ],
-                            ),
+                          // replaced
+                          child: ProductCard(
+                            product: product,
+                            style: ProductCardStyle.tile,
                           ),
                         );
                       },
