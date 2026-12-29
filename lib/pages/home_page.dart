@@ -5,6 +5,7 @@ import 'package:foodapp/models/product.dart';
 import 'package:foodapp/models/categories.dart';
 import 'package:foodapp/widgets/product_card.dart';
 
+import 'checkout_page.dart';
 import 'search_page.dart';
 import 'categories_page.dart';
 import 'deals_page.dart';
@@ -87,7 +88,7 @@ class _FoodCarouselSliderState extends State<FoodCarouselSlider> {
       children: [
         CarouselSlider(
           options: CarouselOptions(
-            height: 300,
+            height: 250,
             autoPlay: true,
             enlargeCenterPage: true,
             viewportFraction: 1,
@@ -220,26 +221,49 @@ class CategoriesSection extends StatelessWidget {
             ),
           ],
         ),
+        FilledButton(
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const CheckoutPage()),
+          ),
+          child: const Text('Checkout'),
+        ),
         SizedBox(
           height: 160,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
             itemCount: categoreiesList.length,
-            itemBuilder: (context, index) => Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                children: [
-                  Image.asset(
-                    categoreiesList[index].imgpath,
-                    width: 100,
-                    height: 100,
-                    fit: BoxFit.cover,
+            itemBuilder: (context, index) {
+              final category = categoriesList[index];
+
+              return Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: InkWell(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        category.imgpath,
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
+                      Text(category.name),
+                    ],
                   ),
-                  Text(categoreiesList[index].name),
-                ],
-              ),
-            ),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => CategoriesPage(
+                          fromviewall: true,
+                          category: category,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
           ),
         ),
       ],

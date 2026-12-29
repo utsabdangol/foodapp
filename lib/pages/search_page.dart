@@ -11,10 +11,10 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   final TextEditingController searchController = TextEditingController();
-  late final double maxPrice = productsList.fold<double>(
-    0,
-    (max, p) => p.price > max ? p.price.toDouble() : max,
-  );
+  late final double maxPrice =
+      (productsList.map((p) => p.price).reduce((a, b) => a > b ? a : b) / 10)
+          .ceil() *
+      10;
   late RangeValues priceRange = RangeValues(0, maxPrice);
   final FocusNode _focusNode = FocusNode();
 
@@ -29,43 +29,42 @@ class _SearchPageState extends State<SearchPage> {
 
   void _openFilters() {
     _focusNode.unfocus();
+    RangeValues tempRange = priceRange;
     showModalBottomSheet(
       context: context,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setSheetState) {
-            return SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'PRICE: ${priceRange.start.round()}-${priceRange.end.round()}',
-                    ),
-                    RangeSlider(
-                      values: priceRange,
-                      min: 0,
-                      max: maxPrice,
-                      onChanged: (values) {
-                        setState(() => priceRange = values);
-                        setSheetState(() {});
-                      },
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        setState(() => priceRange = RangeValues(0, maxPrice));
-                        setSheetState(() {});
-                      },
-                      child: const Text('reset'),
-                    ),
-                  ],
+      builder: (SheetContext) => StatefulBuilder(
+        builder: (context, setSheetState) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'PRICE: Rs. ${tempRange.start.round()}-${tempRange.end.round()}',
                 ),
-              ),
-            );
-          },
-        );
-      },
+                RangeSlider(
+                  values: tempRange,
+                  min: 0,
+                  max: maxPrice,
+                  divisions: (maxPrice / 10).round(),
+                  onChanged: (values) {
+                    setSheetState(() {
+                      tempRange = values;
+                    });
+                  },
+                ),
+                FilledButton(
+                  onPressed: () {
+                    setState(() => priceRange = tempRange);
+                    Navigator.pop(SheetContext);
+                  },
+                  child: const Text('ok'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -98,6 +97,7 @@ class _SearchPageState extends State<SearchPage> {
             Row(
               children: [
                 BackButton(onPressed: () => Navigator.pop(context)),
+
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
@@ -137,6 +137,17 @@ class _SearchPageState extends State<SearchPage> {
               icon: const Icon(Icons.filter_list),
               onPressed: _openFilters,
             ),
+            if (priceRange.start > 0 || priceRange.end < maxPrice)
+              Chip(
+                label: Text(
+                  'Rs.${priceRange.start.round()}-${priceRange.end.round()}',
+                ),
+                onDeleted: () {
+                  setState(() {
+                    priceRange = RangeValues(0, maxPrice);
+                  });
+                },
+              ),
             Expanded(
               child: filteredProducts.isEmpty
                   ? const Center(child: Text('No products found'))
