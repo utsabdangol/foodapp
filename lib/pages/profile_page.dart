@@ -3,11 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:foodapp/models/profile.dart';
 
-Profile profile1 = Profile(
-  id: 1,
+UserProfile profile1 = UserProfile(
   name: 'utsab',
   address: 'kathmandu',
-  imgpath: 'assets/images/img3.png',
+  phone: 'assets/images/img3.png',
 );
 
 class ProfilePage extends StatelessWidget {
@@ -17,14 +16,7 @@ class ProfilePage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        ListTile(
-          leading: CircleAvatar(
-            radius: 30,
-            backgroundImage: AssetImage(profile1.imgpath),
-          ),
-          title: Text(profile1.name),
-          subtitle: Text(profile1.address),
-        ),
+        ListTile(title: Text(profile1.name), subtitle: Text(profile1.address)),
         const Divider(),
         Text('My Account', style: Theme.of(context).textTheme.titleMedium),
 

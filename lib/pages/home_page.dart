@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:foodapp/models/product.dart';
@@ -42,34 +41,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
-
-final List<Product> productsList = [
-  Product(
-    name: 'Chicken',
-    price: 200,
-    img: 'assets/images/img1.png',
-    discount: 20,
-  ),
-  Product(name: 'rice', price: 200, img: 'assets/images/img2.png'),
-  Product(
-    name: 'pasta',
-    price: 200,
-    img: 'assets/images/img3.png',
-    discount: 20,
-  ),
-  Product(
-    name: 'curry',
-    price: 200,
-    img: 'assets/images/img4.png',
-    discount: 20,
-  ),
-  Product(
-    name: 'veg set',
-    price: 200,
-    img: 'assets/images/img5.png',
-    discount: 20,
-  ),
-];
 
 class FoodCarouselSlider extends StatefulWidget {
   const FoodCarouselSlider({super.key});
