@@ -3,6 +3,7 @@ import 'package:foodapp/pages/home_page.dart';
 import 'package:foodapp/pages/categories_page.dart';
 import 'package:foodapp/pages/Notifications_page.dart';
 import 'package:foodapp/pages/profile_page.dart';
+import 'package:foodapp/pages/checkout_page.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -27,6 +28,22 @@ class _MainScreenState extends State<MainScreen> {
       body: SafeArea(
         child: IndexedStack(index: pageIndex, children: pages),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const CheckoutPage()),
+          );
+        },
+
+        backgroundColor: const Color.fromARGB(255, 144, 238, 163),
+        foregroundColor: const Color.fromARGB(255, 3, 3, 3),
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: const Icon(Icons.shopping_bag_outlined),
+      ),
+
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: pageIndex,

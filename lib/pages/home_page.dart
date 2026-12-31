@@ -192,13 +192,7 @@ class CategoriesSection extends StatelessWidget {
             ),
           ],
         ),
-        FilledButton(
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const CheckoutPage()),
-          ),
-          child: const Text('Checkout'),
-        ),
+
         SizedBox(
           height: 160,
           child: ListView.builder(

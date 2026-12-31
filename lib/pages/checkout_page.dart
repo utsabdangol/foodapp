@@ -1,5 +1,7 @@
 import 'package:foodapp/models/order.dart';
 import 'package:foodapp/pages/order_history_page.dart';
+import 'package:foodapp/pages/shipping_page.dart';
+import 'package:foodapp/provider/shipping_provider.dart';
 import 'package:foodapp/services/order_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -16,6 +18,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   final _formKey = GlobalKey<FormState>();
   String paymentMethod = 'cod';
   Future<void> _placeOrder() async {
+    if (context.read<ShippingProvider>().shipping == null) return;
     if (!_formKey.currentState!.validate()) return;
 
     final cart = context.read<CartProvider>();
@@ -80,18 +83,16 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 'Total: Rs. ${cart.total.round()}',
                 style: const TextStyle(fontSize: 20),
               ),
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'Address'),
-                validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'Enter your address'
-                    : null,
-              ),
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'Phone'),
-                keyboardType: TextInputType.phone,
-                validator: (v) => RegExp(r'^9\d{9}$').hasMatch(v?.trim() ?? '')
-                    ? null
-                    : 'Enter a 10 digit mobile number',
+              ListTile(
+                title: Text(
+                  context.watch<ShippingProvider>().shipping?.fullAddress ??
+                      'Add shipping details',
+                ),
+                trailing: const Icon(Icons.edit),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ShippingPage()),
+                ),
               ),
               SegmentedButton<String>(
                 segments: const [
