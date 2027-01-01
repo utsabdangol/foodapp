@@ -26,23 +26,43 @@ class _PaymentPageState extends State<PaymentPage> {
     final navigator = Navigator.of(context);
     final now = DateTime.now();
 
+    for (final i in cart.selectedItems) {
+      final currentStock = ProductStorage.byId(i.product.id)?.stock ?? 0;
+      if (i.quantity > currentStock) {
+        setState(() => placing = false);
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              '${i.product.name} only has $currentStock left in stock',
+            ),
+          ),
+        );
+        return;
+      }
+    }
+
     await OrderStorage.save(
       Order(
         id: now.microsecondsSinceEpoch.toString(),
         date: now,
-        total: cart.total,
+        total: cart.selectedTotal,
         delivery: widget.details,
         payment: payment,
         items: [
-          for (final i in cart.items)
+          for (final i in cart.selectedItems)
             OrderItem(name: i.product.name, quantity: i.quantity),
         ],
       ),
     );
-    for (final i in cart.items) {
-      await ProductStorage.reduceStock(i.product.name, i.quantity);
+    for (final i in cart.selectedItems) {
+      await ProductStorage.reduceStock(
+        i.product.id,
+        i.quantity,
+        saveNow: false,
+      );
     }
-    cart.clear();
+    await ProductStorage.save();
+    cart.removeSelected();
     messenger.showSnackBar(const SnackBar(content: Text('Order placed!')));
     navigator.popUntil((route) => route.isFirst); // back to main screen
   }

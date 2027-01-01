@@ -15,10 +15,12 @@ class CheckoutPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          for (final item in cart.items)
+          for (final item in cart.selectedItems)
             ListTile(
               title: Text(item.product.name),
-              subtitle: Text('Rs. ${item.total.round()}'),
+              subtitle: Text(
+                'Rs. ${item.total.round()}${item.product.hasDiscount ? ' (${item.product.discount}% off)' : ''}',
+              ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -64,14 +66,14 @@ class CheckoutPage extends StatelessWidget {
                 ],
               ),
             ),
-          Text('Total: Rs. ${cart.total.round()}'),
+          Text('Total: Rs. ${cart.selectedTotal.round()}'),
         ],
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: FilledButton(
-            onPressed: cart.items.isEmpty
+            onPressed: cart.selectedItems.isEmpty
                 ? null
                 : () => Navigator.push(
                     context,

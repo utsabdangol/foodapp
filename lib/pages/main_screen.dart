@@ -1,9 +1,9 @@
+import 'package:foodapp/pages/cart_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:foodapp/pages/home_page.dart';
 import 'package:foodapp/pages/categories_page.dart';
 import 'package:foodapp/pages/Notifications_page.dart';
 import 'package:foodapp/pages/profile_page.dart';
-import 'package:foodapp/pages/checkout_page.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -32,7 +32,7 @@ class _MainScreenState extends State<MainScreen> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => const CheckoutPage()),
+            MaterialPageRoute(builder: (_) => const CartPage()),
           );
         },
 

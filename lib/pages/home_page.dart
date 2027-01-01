@@ -69,7 +69,7 @@ class _FoodCarouselSliderState extends State<FoodCarouselSlider> {
               });
             },
           ),
-          items: productsList.map((item) {
+          items: chineseProducts.map((item) {
             return ClipRRect(
               borderRadius: BorderRadius.circular(15),
               child: Image.asset(
@@ -84,7 +84,7 @@ class _FoodCarouselSliderState extends State<FoodCarouselSlider> {
         Positioned(
           bottom: 15,
           child: Row(
-            children: productsList.asMap().entries.map((entry) {
+            children: chineseProducts.asMap().entries.map((entry) {
               return Container(
                 width: currentIndex == entry.key ? 20 : 8,
                 height: 8,
@@ -116,6 +116,9 @@ class DealsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final discountedProducts = productsList
+        .where((p) => p.hasDiscount)
+        .toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -141,13 +144,13 @@ class DealsSection extends StatelessWidget {
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
-            itemCount: productsList.length,
+            itemCount: discountedProducts.length,
             itemBuilder: (context, index) => Padding(
               padding: const EdgeInsets.all(8.0),
               // replaced
               child: SizedBox(
                 width: 120,
-                child: ProductCard(product: productsList[index]),
+                child: ProductCard(product: discountedProducts[index]),
               ),
             ),
           ),
