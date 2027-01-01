@@ -1,11 +1,14 @@
 import 'package:foodapp/provider/cart_provider.dart';
 import 'package:foodapp/provider/shipping_provider.dart';
+import 'package:foodapp/services/product_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'pages/splash_page.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ProductStorage.load();
   runApp(
     MultiProvider(
       providers: [

@@ -23,7 +23,37 @@ class CheckoutPage extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
-                    onPressed: () => cart.decrease(item.product),
+                    onPressed: () {
+                      if (item.quantity == 1) {
+                        showDialog(
+                          context: context,
+                          builder: (dialogcontext) {
+                            return AlertDialog(
+                              title: const Text('Remove item?'),
+                              content: const Text(
+                                'Are you sure you want to remove this item?',
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.pop(dialogcontext);
+                                  },
+                                  child: const Text('Cancel'),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    cart.decrease(item.product);
+                                    Navigator.pop(dialogcontext);
+                                  },
+                                  child: const Text('Remove'),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      } else
+                        return cart.decrease(item.product);
+                    },
                     icon: const Icon(Icons.remove_circle_outline),
                   ),
                   Text('${item.quantity}'),
@@ -35,7 +65,12 @@ class CheckoutPage extends StatelessWidget {
               ),
             ),
           Text('Total: Rs. ${cart.total.round()}'),
-          FilledButton(
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: FilledButton(
             onPressed: cart.items.isEmpty
                 ? null
                 : () => Navigator.push(
@@ -44,7 +79,7 @@ class CheckoutPage extends StatelessWidget {
                   ),
             child: const Text('Continue'),
           ),
-        ],
+        ),
       ),
     );
   }

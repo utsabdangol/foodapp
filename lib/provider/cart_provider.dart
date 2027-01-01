@@ -9,6 +9,7 @@ class CartProvider extends ChangeNotifier {
   double get total => items.fold(0, (sum, item) => sum + item.total);
   void add(Product product) {
     final quantity = _items[product.name]?.quantity ?? 0;
+    if (quantity >= product.stock) return;
     _items[product.name] = CartItem(product: product, quantity: quantity + 1);
     notifyListeners();
   }

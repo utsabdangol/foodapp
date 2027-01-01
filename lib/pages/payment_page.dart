@@ -1,3 +1,4 @@
+import 'package:foodapp/services/product_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:foodapp/models/order.dart';
@@ -38,7 +39,9 @@ class _PaymentPageState extends State<PaymentPage> {
         ],
       ),
     );
-
+    for (final i in cart.items) {
+      await ProductStorage.reduceStock(i.product.name, i.quantity);
+    }
     cart.clear();
     messenger.showSnackBar(const SnackBar(content: Text('Order placed!')));
     navigator.popUntil((route) => route.isFirst); // back to main screen

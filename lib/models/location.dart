@@ -42,3 +42,20 @@ class Municipality {
     'ward_count': wardCount,
   };
 }
+
+class MunicipalityType {
+  final int id;
+  final String name;
+  final String nepaliname;
+
+  MunicipalityType.fromJson(Map<String, dynamic> json)
+    : id = json['municipality_type_id'] as int,
+      name = json['name'] as String,
+      nepaliname = json['nepaliname'] as String;
+
+  Map<String, dynamic> toJson() => {
+    'municipality_type_id': id,
+    'name': name,
+    'nepaliname': name,
+  };
+}

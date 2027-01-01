@@ -19,16 +19,21 @@ class ProductDetailPage extends StatelessWidget {
             const SizedBox(height: 16),
             Text('Rs. ${product.price}', style: const TextStyle(fontSize: 22)),
             const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () {
-                context.read<CartProvider>().add(product);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('${product.name} added to cart')),
-                );
-              },
-              child: const Text('Add to cart'),
-            ),
           ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: FilledButton(
+            onPressed: () {
+              context.read<CartProvider>().add(product);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('${product.name} added to cart')),
+              );
+            },
+            child: const Text('Add to cart'),
+          ),
         ),
       ),
     );

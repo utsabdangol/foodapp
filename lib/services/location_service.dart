@@ -21,4 +21,7 @@ class LocationService {
 
   static Future<List<Municipality>> municipalities() =>
       _load('local.json', Municipality.fromJson);
+
+  static Future<List<MunicipalityType>> municipalitytype() =>
+      _load('local_level_type.json', MunicipalityType.fromJson);
 }
