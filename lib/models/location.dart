@@ -4,6 +4,7 @@ class Province {
   Province.fromJson(Map<String, dynamic> json)
     : id = json['province_id'] as int,
       name = json['name'] as String;
+  Map<String, dynamic> toJson() => {'province_id': id, 'name': name};
 }
 
 class District {
@@ -14,6 +15,12 @@ class District {
     : id = json['district_id'] as int,
       provinceId = json['province_id'] as int,
       name = json['name'] as String;
+
+  Map<String, dynamic> toJson() => {
+    'district_id': id,
+    'province_id': provinceId,
+    'name': name,
+  };
 }
 
 class Municipality {
@@ -27,4 +34,11 @@ class Municipality {
       districtId = json['district_id'] as int,
       name = json['name'] as String,
       wardCount = json['ward_count'] as int;
+
+  Map<String, dynamic> toJson() => {
+    'municipality_id': id,
+    'district_id': districtId,
+    'name': name,
+    'ward_count': wardCount,
+  };
 }

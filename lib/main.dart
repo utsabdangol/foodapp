@@ -10,7 +10,7 @@ void main() {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => CartProvider()),
-        ChangeNotifierProvider(create: (_) => ShippingProvider()),
+        ChangeNotifierProvider(create: (_) => ShippingProvider()..load()),
       ],
       child: const MainApp(),
     ),

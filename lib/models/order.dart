@@ -17,12 +17,15 @@ class Order {
   final DateTime date;
   final double total;
   final List<OrderItem> items;
-
+  final String delivery;
+  final String payment;
   const Order({
     required this.id,
     required this.date,
     required this.total,
     required this.items,
+    this.delivery = '',
+    this.payment = '',
   });
 
   factory Order.fromJson(Map<String, dynamic> json) => Order(
@@ -33,6 +36,8 @@ class Order {
       for (final item in json['items'] as List)
         OrderItem.fromJson(item as Map<String, dynamic>),
     ],
+    delivery: json['delivery'] as String? ?? '',
+    payment: json['payment'] as String? ?? '',
   );
 
   Map<String, dynamic> toJson() => {
@@ -40,5 +45,7 @@ class Order {
     'date': date.toIso8601String(),
     'total': total,
     'items': [for (final item in items) item.toJson()],
+    'delivery': delivery,
+    'payment': payment,
   };
 }

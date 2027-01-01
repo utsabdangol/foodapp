@@ -1,4 +1,6 @@
+import 'package:foodapp/pages/main_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'login_page.dart';
 
@@ -17,11 +19,14 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   Future<void> _load() async {
-    await Future.delayed(const Duration(seconds: 2)); // pretend loading
+    final loggedIn =
+        await SharedPreferencesAsync().getBool('loggedIn') ?? false;
     if (!mounted) return;
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const LoginPage()),
+      MaterialPageRoute(
+        builder: (_) => loggedIn ? const MainScreen() : const LoginPage(),
+      ),
     );
   }
 

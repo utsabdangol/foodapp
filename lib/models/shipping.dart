@@ -21,4 +21,22 @@ class Shipping {
 
   String get fullAddress =>
       '${municipality.name}-$ward, ${district.name}, ${province.name}';
+
+  Map<String, dynamic> toJson() => {
+    'type': type.name,
+    'phone': phone,
+    'province': province.toJson(),
+    'district': district.toJson(),
+    'municipality': municipality.toJson(),
+    'ward': ward,
+  };
+
+  factory Shipping.fromJson(Map<String, dynamic> json) => Shipping(
+    type: ShippingAddressType.values.byName(json['type'] as String),
+    phone: json['phone'] as String,
+    province: Province.fromJson(json['province']),
+    district: District.fromJson(json['district']),
+    municipality: Municipality.fromJson(json['municipality']),
+    ward: json['ward'] as int,
+  );
 }
